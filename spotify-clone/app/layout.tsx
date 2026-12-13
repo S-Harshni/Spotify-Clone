@@ -8,6 +8,7 @@ import ModelProvider from '@/providers/ModelProvider'
 import ToasterProvider from "@/providers/ToasterProvider";
 import getSongsByUserId from "@/actions/getSongsByUserId";
 import Player from "@/components/Player";
+import { BRAND } from "@/libs/brand";
 
 const font = Figtree({
   src: "./fonts/GeistVF.woff",
@@ -16,8 +17,8 @@ const font = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "Music Player",
-  description: "Listen to music!",
+  title: BRAND.name,
+  description: BRAND.tagline,
 };
 
 
@@ -29,7 +30,7 @@ export default async function RootLayout({
   const userSongs = await getSongsByUserId();
   return (
     <html lang="en">
-      <body className={`${font.variable} ${font.variable} antialiased`}>
+      <body className={`${font.variable} font-sans antialiased`}>
         <ToasterProvider/>
         <SupabaseProvider>
           <UserProvider> 
