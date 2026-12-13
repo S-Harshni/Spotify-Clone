@@ -19,11 +19,10 @@ const MediaItem: React.FC<MediaItemProps> = ({
         if (onClick) {
             return onClick (data.id);
         }
-
-        //todo: Default turn on player
     }
     return (
-        <div 
+        <button
+            type="button"
             onClick={handleClick}
             className="
              flex
@@ -34,6 +33,8 @@ const MediaItem: React.FC<MediaItemProps> = ({
              w-full
              p-2
              rounded-md
+             text-left
+             focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent
             "
         >
             <div
@@ -48,7 +49,7 @@ const MediaItem: React.FC<MediaItemProps> = ({
                 <Image 
                     fill
                     src ={imageUrl || asset('/images/liked.png')}
-                    alt = "Media Item"
+                    alt = ""
                     className="object-cover"
                 />
             </div>
@@ -65,7 +66,7 @@ const MediaItem: React.FC<MediaItemProps> = ({
                     {data.author}
                 </p>
             </div>
-        </div>
+        </button>
     );
 }
 

@@ -9,7 +9,7 @@ import Button from "./Button";
 import useAuthModal from "@/hooks/useAuthModal";
 import { useSupabaseClient } from "@supabase/auth-helpers-react";
 import { useUser } from "@/hooks/useUser";
-import { FaUserAlt } from "react-icons/fa";
+import { FaHeart } from "react-icons/fa";
 import toast from "react-hot-toast";
 
 interface HeaderProps {
@@ -44,7 +44,7 @@ const Header: React.FC<HeaderProps> = ({
             className={twMerge(`
                 h-fit
                 bg-gradient-to-b
-                from-emerald-800
+                from-accent-deep
                 p-6
                 `,
             className
@@ -65,6 +65,7 @@ const Header: React.FC<HeaderProps> = ({
             ">
                 <button
                     onClick={()=> router.back()}
+                    aria-label="Go back"
                    className="
                     rounded-full
                     bg-black
@@ -79,6 +80,7 @@ const Header: React.FC<HeaderProps> = ({
                 </button>
                 <button
                     onClick={()=> router.forward()}
+                    aria-label="Go forward"
                     className="
                     rounded-full
                     bg-black
@@ -94,6 +96,8 @@ const Header: React.FC<HeaderProps> = ({
             </div>
             <div className="flex md:hidden gap-x-2 items-center">
                 <button
+                    onClick={() => router.push('/')}
+                    aria-label="Home"
                     className="
                      rounded-full
                      p-2
@@ -107,6 +111,8 @@ const Header: React.FC<HeaderProps> = ({
                     <HiHome className="text-black" size={20}/>
                 </button>
                 <button
+                    onClick={() => router.push('/search')}
+                    aria-label="Search"
                     className="
                      rounded-full
                      p-2
@@ -137,10 +143,11 @@ const Header: React.FC<HeaderProps> = ({
                             Logout
                             </Button>
                             <Button
-                                onClick={() => router.push('/account')}
+                                onClick={() => router.push('/liked')}
+                                aria-label="Liked songs"
                                 className="bg-white"
                             >
-                                <FaUserAlt/>
+                                <FaHeart aria-hidden/>
                             </Button> 
                             </div>
                 ) : (

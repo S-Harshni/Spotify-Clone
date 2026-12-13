@@ -1,7 +1,7 @@
 import { User } from "@supabase/auth-helpers-react";
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { Subscription, UserDetails } from "@/types";
+import { UserDetails } from "@/types";
 import { 
     useSessionContext,
     useUser as useSupaUser 
@@ -12,7 +12,6 @@ type UserContextType = {
     user: User | null;
     userDetails: UserDetails | null;
     isLoading: boolean;
-    subscription: Subscription | null;
 };
 
 export const UserContext = createContext<UserContextType | undefined>(
@@ -33,31 +32,19 @@ export const MyUserContextProvider = (props: Props) => {
     const accessToken = session?.access_token ?? null;
     const [isLoadingData, setIsLoadingData] = useState(false);
     const [userDetails, setUserDetails] = useState<UserDetails | null>(null);
-    const [subscription, setSubscription] = useState<Subscription | null>(null);
 
     const getUserDetails = () => supabase.from('users').select('*').single();
-    const getSubscription = () =>
-        supabase
-            .from('subscriptions')
-            .select('*, prices(*, products(*))')
-            .in('status', ['trialing', 'active'])
-            .single();
  
     useEffect(() => {
-        if (user && !isLoadingData && !userDetails && !subscription) {
+        if (user && !isLoadingData && !userDetails) {
             setIsLoadingData(true);  // Set loading to true before fetching
 
-            Promise.allSettled([getUserDetails(), getSubscription()])
+            Promise.allSettled([getUserDetails()])
                 .then((results) => {
                     const userDetailsPromise = results[0];
-                    const subscriptionPromise = results[1];
 
                     if (userDetailsPromise.status === "fulfilled") {
                         setUserDetails(userDetailsPromise.value.data as UserDetails);
-                    }
-
-                    if (subscriptionPromise.status === "fulfilled") {
-                        setSubscription(subscriptionPromise.value.data as Subscription);
                     }
 
                     setIsLoadingData(false);
@@ -65,7 +52,6 @@ export const MyUserContextProvider = (props: Props) => {
             );
         } else if (!user && !isLoadingUser && !isLoadingData) {
             setUserDetails(null);
-            setSubscription(null)
         }
     }, [user, isLoadingUser]);
 
@@ -73,8 +59,7 @@ export const MyUserContextProvider = (props: Props) => {
         accessToken,
         user,
         userDetails,
-        isLoading: isLoadingUser || isLoadingData,
-        subscription
+        isLoading: isLoadingUser || isLoadingData
     };
 
     return <UserContext.Provider value={value} {...props} />

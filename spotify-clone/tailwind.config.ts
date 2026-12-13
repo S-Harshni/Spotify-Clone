@@ -7,7 +7,12 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        accent: { DEFAULT: "rgb(var(--accent) / <alpha-value>)", deep: "rgb(var(--accent-deep) / <alpha-value>)" },
+      },
+      fontFamily: { sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"] },
+    },
   },
   plugins: [],
 };

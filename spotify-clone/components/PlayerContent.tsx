@@ -118,8 +118,7 @@ const PlayerContent: React.FC<PlayerContentProps> = ({
                     justify-end
                     items-center
                 ">
-                    <div
-                        onClick={handlePlay}
+                    <button type="button" aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}
                         className="
                             h-10
                             w-10
@@ -132,8 +131,8 @@ const PlayerContent: React.FC<PlayerContentProps> = ({
                             cursor-pointer
                         "
                     >
-                        <Icon size={30} className=" text-black"/> 
-                    </div>
+                        <Icon size={30} className=" text-black" aria-hidden/> 
+                    </button>
             </div>
 
             <div 
@@ -148,18 +147,10 @@ const PlayerContent: React.FC<PlayerContentProps> = ({
                 gap-x-6
             "
             >
-             <AiFillStepBackward
-                onClick={onPlayPrevious} 
-                size={30}
-                className="
-                    text-neutral-400
-                    cursor-pointer
-                    hover:text-white
-                    trasnition
-                "
-             />   
-             <div
-                onClick={handlePlay}
+             <button type="button" aria-label="Previous track" onClick={onPlayPrevious} className="text-neutral-400 hover:text-white transition">
+                <AiFillStepBackward size={30} aria-hidden />
+             </button>   
+             <button type="button" aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}
                 className="
                     flex
                     items-center
@@ -172,27 +163,18 @@ const PlayerContent: React.FC<PlayerContentProps> = ({
                     cursor-pointer
                 "
              >
-                <Icon size={30} className="text-black"/>
-             </div>
-             <AiFillStepForward 
-                onClick={onPlayNext}
-                size={30}
-                className="
-                    text-neutral-400
-                    cursor-pointer
-                    hover:text-white
-                    transition
-                "
-             />
+                <Icon size={30} className="text-black" aria-hidden/>
+             </button>
+             <button type="button" aria-label="Next track" onClick={onPlayNext} className="text-neutral-400 hover:text-white transition">
+                <AiFillStepForward size={30} aria-hidden />
+             </button>
             </div>
 
             <div className=" hidden md:flex w-full items-center justify-end pr-2">
                 <div className="flex items-center gap-x-2 w-[120px]">
-                    <VolumeIcon 
-                        onClick={toggleMute}
-                        className="cursor-pointer"
-                        size={34}
-                    />
+                    <button type="button" aria-label={volume === 0 ? "Unmute" : "Mute"} onClick={toggleMute}>
+                        <VolumeIcon size={34} aria-hidden />
+                    </button>
                 </div>
                 <Slider 
                     value={volume}

@@ -80,13 +80,16 @@ const LikeButton: React.FC<LikeButtonProps> =({
     }
     return (
         <button
+            type="button"
             onClick={handleLike}
+            aria-label={isLiked ? 'Remove from liked songs' : 'Add to liked songs'}
+            aria-pressed={isLiked}
             className="
                 hover:opacity-75
                 transition
             "
         >
-            <Icon color={isLiked ? '#22c55e' : 'white'} size={25}/>
+            <Icon className={isLiked ? 'text-accent' : 'text-white'} aria-hidden size={25}/>
         </button>
     );
 }

@@ -9,6 +9,7 @@ import Box from "./Box";
 import SidebarItem from "./SidebarItem";
 import Library from "./Library";
 import { Song } from "@/types";
+import { BRAND } from "@/libs/brand";
 
 interface SidebarProps {
     children: React.ReactNode;
@@ -44,7 +45,7 @@ const Sidebar: React.FC<SidebarProps>= ({
              md:flex
              flex-col
              gap-y-2
-             bg-black
+             bg-transparent
              h-full
              w-[300px]
              p-2
@@ -60,6 +61,9 @@ const Sidebar: React.FC<SidebarProps>= ({
                         py-4
                         "
                     >
+                        <p className="mb-4 text-xl font-bold tracking-tight text-white">
+                            <span className="text-accent" aria-hidden>&#9679; </span>{BRAND.name}
+                        </p>
                         {routes.map((item) => (
                             <SidebarItem
                             key={item.label}
