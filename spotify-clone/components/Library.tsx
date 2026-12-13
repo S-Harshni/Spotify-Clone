@@ -7,6 +7,7 @@ import { useUser } from "@/hooks/useUser";
 import useUploadModal from "@/hooks/useUploadModal";
 import { Song } from "@/types";
 import MediaItem from "./MediaItem";
+import useOnPlay from "@/hooks/useOnPlay";
 
 interface LibraryProps {
     songs: Song[];
@@ -18,14 +19,13 @@ const Library: React.FC<LibraryProps> = ({
     const authModal = useAuthModal();
     const UploadModal = useUploadModal();
     const { user } = useUser();
+    const onPlay = useOnPlay(songs);
 
     const onClick = () => {
         if (!user) {
             return authModal.onOpen();
         }
 
-        //todo: check for subscription
-        
         return UploadModal.onOpen();
     };
 
@@ -58,33 +58,34 @@ const Library: React.FC<LibraryProps> = ({
                         Your Library
                     </p>
                 </div>
-                <AiOutlinePlus 
+                <button
+                 type="button"
                  onClick={onClick}
-                 size={20}
-                 className="
-                  text-neutral-400
-                  cursor-pointer
-                  hover:text-white
-                  transition
-                 "
-                />
+                 aria-label="Upload a song"
+                 className="rounded-full p-1 text-neutral-400 hover:text-white transition"
+                >
+                    <AiOutlinePlus size={20} aria-hidden />
+                </button>
             </div>
-            <div className="
+            <section aria-label="Your library" className="
              flex
              flex-col
              gap-y-2
              mt-4
              px-3
             ">
+                {songs.length === 0 && (
+                    <p className="px-2 text-sm text-neutral-500">No uploads yet. Use + to add a track.</p>
+                )}
                 {songs.map((item) =>(
                     <MediaItem
-                        onClick={() => {}}
+                        onClick={(id: string) => onPlay(id)}
                         key={item.id}
                         data={item}
                     />
                 ))}
 
-            </div>
+            </section>
         </div>
     );
 }

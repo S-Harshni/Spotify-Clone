@@ -17,7 +17,9 @@ const SongItem: React.FC<SongItemProps> = ({
     const imagePath = useLoadImage (data);
 
     return (
-        <div
+        <button
+            type="button"
+            aria-label={`Play ${data.title} by ${data.author}`}
             onClick={() => onClick(data.id)}
             className="
                 relative
@@ -34,6 +36,8 @@ const SongItem: React.FC<SongItemProps> = ({
                 hover:bg-neutral-400/10
                 transition
                 p-3
+                text-left
+                focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent
             "
         >
             <div
@@ -50,7 +54,7 @@ const SongItem: React.FC<SongItemProps> = ({
                     className="object-cover"
                     src= {imagePath || asset('/images/liked.png')}
                     fill
-                    alt ="Image" 
+                    alt ="" 
                 />
             </div>
             <div className="flex flex-col items-start w-full pt-4 gap-y-1">
@@ -76,7 +80,7 @@ const SongItem: React.FC<SongItemProps> = ({
             ">
                 <PlayButton />
             </div>
-        </div>
+        </button>
     );
 }
 
