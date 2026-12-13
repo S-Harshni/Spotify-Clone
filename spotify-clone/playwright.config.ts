@@ -4,11 +4,12 @@ const PORT = 3417;
 
 export default defineConfig({
     testDir: "./e2e",
-    timeout: 60_000,
+    timeout: 120_000,
     use: { baseURL: `http://localhost:${PORT}` },
     webServer: {
         command: `npx next dev -p ${PORT}`,
-        port: PORT,
+        // Waiting on a page (not just the port) makes the dev server compile it before the first test.
+        url: `http://localhost:${PORT}/`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
         env: {

@@ -8,6 +8,14 @@ function trackErrors(page: Page) {
     return errors;
 }
 
+// Clicks before hydration are dropped on a cold dev server, so retry until the player reacts.
+async function play(page: Page, title: RegExp | string) {
+    await expect(async () => {
+        await page.getByRole("button", { name: title }).first().click();
+        await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 60_000 });
+}
+
 test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.clear());
 });
@@ -16,17 +24,18 @@ test("home lists the demo catalogue and plays a song", async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto("/");
     await expect(page).toHaveTitle(BRAND.name);
-    await page.getByRole("button", { name: /^Play Morning Circuit/ }).click();
+    await play(page, /^Play Morning Circuit/);
     await expect(page.getByRole("button", { name: "Next track" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
     expect(errors).toEqual([]);
 });
 
 test("library item in the sidebar starts playback", async ({ page }) => {
     await page.goto("/");
     const library = page.getByRole("region", { name: "Your library" });
-    await library.getByRole("button").first().click();
-    await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
+    await expect(async () => {
+        await library.getByRole("button").first().click();
+        await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 60_000 });
 });
 
 test("liking a song adds it to Liked Songs", async ({ page }) => {
@@ -60,8 +69,7 @@ for (const [name, width, height] of [["mobile", 375, 812], ["tablet", 768, 1024]
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto("/");
-        await page.getByRole("button", { name: /^Play Neon Drift/ }).click();
-        await expect(page.getByRole("button", { name: "Pause" }).first()).toBeVisible();
+        await play(page, /^Play Neon Drift/);
         await page.screenshot({ path: `../docs/screenshots/${name}.png` });
         expect(errors).toEqual([]);
     });
