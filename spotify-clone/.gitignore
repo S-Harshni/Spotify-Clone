@@ -67,3 +67,7 @@ pnpm-debug.log*
 # System files
 .DS_Store
 Thumbs.db
+
+# playwright
+/test-results/
+/playwright-report/
